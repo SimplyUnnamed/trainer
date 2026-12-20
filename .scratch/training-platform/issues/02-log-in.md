@@ -4,12 +4,12 @@
 
 **Blocked by:** 01 (Switch to SQLite)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Users, Company Admins, and Platform Admins can log in and out, and pages that need a login send visitors to the login page
-- [ ] Only a Platform Admin can be without a company, and every other user has one
-- [ ] Deleted users and users of suspended or deleted companies cannot log in
-- [ ] Someone already logged in loses access on their next request after being deleted or having their company suspended or deleted
-- [ ] Emails match regardless of capital letters
-- [ ] Login attempts are rate limited
-- [ ] The seeder creates the people and companies listed in the data model
+- [x] Users, Company Admins, and Platform Admins can log in and out, and pages that need a login send visitors to the login page
+- [x] Only a Platform Admin can be without a company, and every other user has one
+- [x] Deleted users and users of suspended or deleted companies cannot log in
+- [x] Someone already logged in loses access on their next request after being deleted or having their company suspended or deleted
+- [x] Emails match regardless of capital letters
+- [x] Login attempts are rate limited
+- [x] The seeder creates the people and companies listed in the data model

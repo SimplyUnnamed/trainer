@@ -1,3 +1,5 @@
+mod company;
 mod user;
 
-pub use user::{User, UserFactory};
+pub use company::{Company, CompanyFactory};
+pub use user::{Role, User, UserFactory, UsersWithAccess};

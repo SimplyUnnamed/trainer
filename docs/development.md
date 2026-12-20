@@ -4,6 +4,16 @@
 
 The app uses SQLite, which keeps the database in one file and needs no separate install. The file is `storage/app/database.sqlite`, set by `DATABASE_URL` in `.env`. It is created on first use, and `laravel migrate` sets up its tables.
 
+## Seeded accounts
+
+`laravel db:seed` creates these accounts, all with the password `password`:
+
+| Email | Role |
+| --- | --- |
+| `platform.admin@example.com` | Platform Admin |
+| `admin@nordwing.example.com`, `admin@skyline.example.com` | Company Admin |
+| `user@nordwing.example.com`, `user@skyline.example.com` | User |
+
 ## Build order
 
 The work is split into 20 tickets in `.scratch/training-platform/issues/`, each listing the tickets that block it. Each one adds the tables, placeholder data, and feature tests it needs.

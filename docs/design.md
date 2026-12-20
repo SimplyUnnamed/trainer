@@ -10,6 +10,7 @@ How the frontend should look, and where each piece lives. The code is the source
 | Page shell with the collapsible sidebar | [`layouts/AppLayout.tsx`](../resources/js/layouts/AppLayout.tsx) |
 | Button: `primary`, `highlight`, `outline` | [`components/Button.tsx`](../resources/js/components/Button.tsx) |
 | White bordered panel | [`components/Card.tsx`](../resources/js/components/Card.tsx) |
+| Labeled input with its error | [`components/TextField.tsx`](../resources/js/components/TextField.tsx) |
 | Status label: `neutral`, `active`, `right`, `wrong` | [`components/StatusLabel.tsx`](../resources/js/components/StatusLabel.tsx) |
 | Answers for single choice, multiple choice, and true/false | [`components/AnswerOptions.tsx`](../resources/js/components/AnswerOptions.tsx) |
 | Logo (stand-in until there is a real one) | [`components/Logo.tsx`](../resources/js/components/Logo.tsx) |
@@ -43,7 +44,7 @@ Use the Tailwind token (`bg-primary`, `text-muted`), never a hex value in a comp
 ## Not built yet
 
 - The sidebar links to `/exercises` and `/leaderboard`, which do not exist yet.
-- The Exercises, Question, Result, Leaderboard, and Log in screens, including their step progress bar, score bar, answer feedback panel, and leaderboard rows, exist only in the mockup.
+- The Exercises, Question, Result, and Leaderboard screens, including their step progress bar, score bar, answer feedback panel, and leaderboard rows, exist only in the mockup.
 - Matching questions, the correction round, and the admin screens have not been designed. `AnswerOptions` can already disable ruled-out choices through `disabledIds`.
 
 When you add a shared component, add it to the table above.

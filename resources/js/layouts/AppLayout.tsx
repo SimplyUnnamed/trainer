@@ -2,9 +2,9 @@ import { Link, usePage } from '@inertiajs/react';
 import { type ReactNode, useSyncExternalStore } from 'react';
 
 import Logo from '@/components/Logo';
+import type { SharedProps } from '@/types';
 
 interface Props {
-    user: { name: string; company: string | null };
     children: ReactNode;
 }
 
@@ -13,8 +13,9 @@ const links = [
     { href: '/leaderboard', label: 'Leaderboard', icon: <LeaderboardIcon /> },
 ];
 
-export default function AppLayout({ user, children }: Props) {
-    const { url } = usePage();
+export default function AppLayout({ children }: Props) {
+    const { url, props } = usePage<SharedProps>();
+    const { user } = props.auth;
     const [collapsed, setCollapsed] = useCollapsed();
     const item =
         'group relative flex items-center justify-center gap-3 rounded-xl px-3.5 pt-3 pb-2.5 font-semibold transition-colors';
@@ -52,11 +53,21 @@ export default function AppLayout({ user, children }: Props) {
                     })}
                 </nav>
 
+                <Link
+                    href="/logout"
+                    method="post"
+                    as="button"
+                    className={`${item} ${alignment} order-last col-span-2 text-primary-soft hover:bg-white/12 md:order-none md:mt-auto`}
+                >
+                    <LogOutIcon />
+                    <SidebarLabel collapsed={collapsed}>Log out</SidebarLabel>
+                </Link>
+
                 <button
                     type="button"
                     aria-expanded={!collapsed}
                     onClick={() => setCollapsed(!collapsed)}
-                    className={`${item} ${alignment} mt-auto text-primary-soft hover:bg-white/12 max-md:hidden`}
+                    className={`${item} ${alignment} text-primary-soft hover:bg-white/12 max-md:hidden`}
                 >
                     <CollapseIcon className={collapsed ? '-scale-x-100' : ''} />
                     <SidebarLabel collapsed={collapsed}>
@@ -161,6 +172,10 @@ function ExercisesIcon() {
 
 function LeaderboardIcon() {
     return <Icon path="M5 20v-7M12 20V5M19 20V10" />;
+}
+
+function LogOutIcon() {
+    return <Icon path="M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3M16 8l4 4-4 4M20 12H10" />;
 }
 
 function CollapseIcon({ className }: { className: string }) {

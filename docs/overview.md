@@ -2,7 +2,7 @@
 
 IATA Learn is a training platform for companies. Users complete exercises, earn points for right answers, and compete with their colleagues on a leaderboard.
 
-Nothing described here is built yet. The real training content comes later; until then we use placeholder exercises.
+Only logging in and out is built so far. The real training content comes later; until then we use placeholder exercises.
 
 See also the [glossary](../GLOSSARY.md), [data model](data-model.md), and [development notes](development.md).
 

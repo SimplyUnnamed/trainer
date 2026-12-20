@@ -1,8 +1,8 @@
 use laravel::foundation::ApplicationBuilder;
-use laravel::{Application, inertia, model};
+use laravel::{Application, inertia};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
-use crate::models::User;
+use crate::models::UsersWithAccess;
 use crate::routes;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
@@ -11,8 +11,11 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            app.instance(UsersWithAccess);
+        })
         .with_auth(|auth, _| {
-            auth.session::<model::Users<User>>();
+            auth.session::<UsersWithAccess>();
         })
         .with_routing(|routing, _| {
             routing

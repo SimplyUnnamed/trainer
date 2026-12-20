@@ -1,6 +1,6 @@
 # Data model
 
-A first outline of the tables behind the [product overview](overview.md). Only `users` exists today, without the new fields. Standard `id` and timestamp columns are left out.
+A first outline of the tables behind the [product overview](overview.md). Only `companies` and `users` exist today. Standard `id` and timestamp columns are left out.
 
 ```mermaid
 erDiagram
