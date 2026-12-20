@@ -5,3 +5,4 @@ A training platform where users belong to a company, complete exercises, and com
 - [Product overview](docs/overview.md): roles, main flow, scoring, and competition
 - [Data model](docs/data-model.md): tables and the rules they support
 - [Development notes](docs/development.md): SQLite, seeded accounts, and build order
+- [Git workflow](docs/git-workflow.md): branches, pull requests, and merging

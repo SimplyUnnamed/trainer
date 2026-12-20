@@ -47,6 +47,10 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
 
+## Git
+
+Never commit to `main`. Work on a branch named after the ticket and open a pull request, following `docs/git-workflow.md`. Commit, push, or merge only when the user asks.
+
 ## Design
 
 Before building or changing any UI, read `docs/design.md`. It lists the design rules and where each shared component lives.
