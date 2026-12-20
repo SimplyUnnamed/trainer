@@ -2,23 +2,7 @@
 
 ## Database: SQLite
 
-We will use SQLite, which keeps the database in one file and needs no separate install.
-
-> **Not applied yet.** The app is still configured for PostgreSQL. Making these changes is the first build step.
-
-1. In `Cargo.toml`, replace the `database-postgres` feature on `laravel-rust` with `database-sqlite`.
-2. In `.env` and `.env.example`, set:
-
-   ```ini
-   DB_CONNECTION=sqlite
-   DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc
-   ```
-
-   `mode=rwc` creates the file on first use.
-
-3. In `src/config/database.rs`, rename the `postgres` connection to `sqlite` and use the URL above as its default.
-4. In `.github/workflows/ci.yml`, remove the PostgreSQL service and point `DATABASE_URL` at SQLite or remove it.
-5. Run `laravel migrate`, then `cargo test`.
+The app uses SQLite, which keeps the database in one file and needs no separate install. The file is `storage/app/database.sqlite`, set by `DATABASE_URL` in `.env`. It is created on first use, and `laravel migrate` sets up its tables.
 
 ## Build order
 

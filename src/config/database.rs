@@ -3,12 +3,15 @@ use laravel::config::{self, Env};
 
 #[config::section]
 fn database(env: &Env) -> Database {
-    let mut database = Database::from_env(env);
+    let mut database = Database {
+        default: env.get("DB_CONNECTION").unwrap_or_else(|| "sqlite".into()),
+        ..Database::default()
+    };
 
     database
         .add_connection(
-            "postgres",
-            ConnectionConfig::new("postgres://postgres@127.0.0.1/laravel"),
+            "sqlite",
+            ConnectionConfig::new("sqlite://storage/app/database.sqlite?mode=rwc"),
         )
         .apply_env(env);
 
