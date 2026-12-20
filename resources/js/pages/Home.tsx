@@ -9,7 +9,7 @@ export default function Home() {
     return (
         <AppLayout>
             <Head title="Home" />
-            <h1 className="text-3xl font-extrabold text-balance">Welcome, {user.name}</h1>
+            <h1 className="text-3xl font-extrabold text-balance">Welcome, {user?.name}</h1>
         </AppLayout>
     );
 }

@@ -18,8 +18,11 @@ pub struct Credentials {
 }
 
 #[laravel::auth::page(login)]
-pub async fn create() -> Page {
-    inertia::render("Login", props! {})
+pub async fn create() -> laravel::Result<Page> {
+    // Sessions also end without a logout, by expiring or losing access...
+    inertia::clear_history()?;
+
+    Ok(inertia::render("Login", props! {}))
 }
 
 pub async fn store(auth: Auth<User>, Valid(credentials): Valid<Credentials>) -> laravel::Result<Redirect> {

@@ -6,6 +6,8 @@ The app uses SQLite, which keeps the database in one file and needs no separate 
 
 ## Seeded accounts
 
+A database that already has users from an earlier version cannot be migrated. Recreate it with `laravel migrate:fresh --seed`.
+
 `laravel db:seed` creates these accounts, all with the password `password`:
 
 | Email | Role |

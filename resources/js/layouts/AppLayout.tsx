@@ -75,24 +75,26 @@ export default function AppLayout({ children }: Props) {
                     </SidebarLabel>
                 </button>
 
-                <div
-                    className={`flex items-center gap-3 justify-self-end md:border-t-2 md:border-white/20 md:pt-4 ${
-                        collapsed ? 'md:justify-center' : 'md:px-2'
-                    }`}
-                >
-                    <span
-                        aria-hidden="true"
-                        className="grid size-9.5 shrink-0 place-items-center rounded-full bg-primary-tint pt-0.5 text-sm font-extrabold text-primary"
+                {user && (
+                    <div
+                        className={`flex items-center gap-3 justify-self-end md:border-t-2 md:border-white/20 md:pt-4 ${
+                            collapsed ? 'md:justify-center' : 'md:px-2'
+                        }`}
                     >
-                        {initials(user.name)}
-                    </span>
-                    <span className={`min-w-0 leading-tight max-md:sr-only ${collapsed ? 'md:sr-only' : ''}`}>
-                        <span className="block truncate font-bold">{user.name}</span>
-                        {user.company && (
-                            <span className="block truncate text-sm text-primary-soft">{user.company}</span>
-                        )}
-                    </span>
-                </div>
+                        <span
+                            aria-hidden="true"
+                            className="grid size-9.5 shrink-0 place-items-center rounded-full bg-primary-tint pt-0.5 text-sm font-extrabold text-primary"
+                        >
+                            {initials(user.name)}
+                        </span>
+                        <span className={`min-w-0 leading-tight max-md:sr-only ${collapsed ? 'md:sr-only' : ''}`}>
+                            <span className="block truncate font-bold">{user.name}</span>
+                            {user.company && (
+                                <span className="block truncate text-sm text-primary-soft">{user.company}</span>
+                            )}
+                        </span>
+                    </div>
+                )}
             </aside>
 
             <main className="mx-auto w-full max-w-270 min-w-0 px-4 py-6 md:p-8">{children}</main>
