@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The app migrates and runs with the settings in the example environment file
-- [ ] CI runs without a PostgreSQL service
-- [ ] Existing tests pass
-- [ ] The development notes no longer say the switch has not been applied
+- [x] The app migrates and runs with the settings in the example environment file
+- [x] CI runs without a PostgreSQL service
+- [x] Existing tests pass
+- [x] The development notes no longer say the switch has not been applied
