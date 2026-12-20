@@ -47,6 +47,10 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
 
+## Design
+
+Before building or changing any UI, read `docs/design.md`. It lists the design rules and where each shared component lives.
+
 ## Agent skills
 
 ### Issue tracker

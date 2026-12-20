@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IATA Learn design mockup</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=overpass:400,600,700,800">
+<style>
+:root{--violet:#381d7d;--violet-deep:#281359;--violet-tint:#e9e4f7;--yellow:#ffc72c;--ink:#1d1238;--soft:#5f5675;--line:#d6cfe8;--edge:#83769f;--ground:#f5f3fb;--white:#fff;--right:#0b7350;--right-tint:#dcf5ea;--wrong:#b92743;--wrong-tint:#fde7eb}
+*{box-sizing:border-box}
+body{font-family:Overpass,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--violet-deep)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.switch button{border:2px solid var(--border,#999);background:none;border-radius:99px;padding:6px 14px 4px;font-size:14px;font-weight:600}
+.switch [aria-pressed=true]{background:var(--foreground,#222);color:var(--background,#fff);border-color:transparent}
+.app{background:var(--ground);color:var(--ink);border-radius:24px;overflow:hidden;line-height:1.45;font-size:16px}
+.app.side-nav{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:680px}
+.bar{background:var(--violet);color:#fff;display:flex;flex-direction:column;gap:6px;padding:26px 16px 18px}
+.bar .logo{margin:0 0 24px 8px}.bar svg{width:22px;height:22px;flex:none;margin-top:-3px}
+.who{margin-top:auto;display:flex;align-items:center;gap:12px;padding:16px 8px 0;border-top:2px solid #ffffff2e;line-height:1.25}.who small{display:block;color:#d9d0f3;font-size:14px}
+.logo{font-weight:800;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{font-style:normal;background:var(--yellow);color:var(--violet-deep);border-radius:9px;padding:5px 9px 2px;margin-bottom:4px}
+.bar button{background:none;border:0;color:#fff;font-weight:600;padding:13px 14px 10px;border-radius:14px;display:flex;align-items:center;gap:12px;text-align:left}
+.bar button:hover{background:#ffffff1f}.bar [aria-current=page]{background:#fff!important;color:var(--violet)}
+.me{width:38px;height:38px;border-radius:50%;background:var(--violet-tint);color:var(--violet);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;padding-top:3px}
+main{padding:32px 32px 36px;max-width:1080px;margin:auto}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;font-weight:800;line-height:1.25}
+.soft{color:var(--soft)}.small{font-size:14px}
+.btn{border:0;border-radius:14px;padding:13px 22px 10px;font-weight:700;background:var(--violet);color:#fff}
+.btn:hover{background:var(--violet-deep)}.btn.y{background:var(--yellow);color:var(--violet-deep)}.btn.y:hover{background:#ffd75f}
+.btn:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+.btn.o{background:#fff;color:var(--violet);box-shadow:inset 0 0 0 2px var(--violet)}.btn.o:hover{background:var(--violet-tint)}
+.resume{background:var(--violet);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:18px 24px;align-items:center}
+.resume p{color:#d9d0f3}.resume .track{grid-column:1/-1}
+.track{display:flex;gap:5px}.track span{height:10px;flex:1;border-radius:99px;background:var(--line)}
+.resume .track span{background:#ffffff38}
+.track .p{background:var(--violet)!important}.resume .track .p{background:#b9a8ea!important}
+.track .r{background:var(--right)!important}.resume .track .r{background:#5fd6a7!important}
+.track .w{background:var(--wrong)!important}.resume .track .w{background:#ff8fa3!important}
+.track .n{background:var(--yellow)!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px 5px;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--violet)}.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card[hidden]{display:none}.card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .btn{padding:10px 16px 7px;font-size:15px}
+.tag{font-size:14px;font-weight:700;border-radius:9px;padding:5px 10px 2px;background:var(--violet-tint);color:var(--violet);white-space:nowrap}
+.tag.r{background:var(--right-tint);color:var(--right)}.tag.w{background:var(--wrong-tint);color:var(--wrong)}.tag.n{background:var(--yellow);color:var(--violet-deep)}
+.narrow{max-width:600px;margin:auto}
+.opts{display:grid;gap:10px;margin:22px 0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--edge);background:#fff;border-radius:16px;padding:15px 18px 13px;font-weight:600;font-size:17px}
+.opt i{width:22px;height:22px;border:2px solid var(--soft);border-radius:50%;flex:none;margin-top:-3px}
+.opt:hover:enabled{border-color:var(--violet)}.opt:disabled{cursor:default;color:inherit}
+.opt[aria-checked=true]{border-color:var(--violet);background:var(--violet-tint)}.opt[aria-checked=true] i{border:7px solid var(--violet)}
+.opt.right{border-color:var(--right)!important;background:var(--right-tint)!important}.opt.right i{border-color:var(--right)!important}
+.opt.wrong{border-color:var(--wrong)!important;background:var(--wrong-tint)!important}.opt.wrong i{border-color:var(--wrong)!important}
+.note{border-radius:18px;padding:18px 20px;margin-bottom:18px;display:grid;gap:4px}
+.note.r{background:var(--right);color:#fff}.note.w{background:var(--wrong);color:#fff}
+.end{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--violet)}
+.gauge{position:relative;height:22px;border-radius:99px;background:var(--violet-tint);margin:40px 0 12px}
+.gauge b{display:block;height:100%;border-radius:99px;background:var(--violet)}
+.gauge u{position:absolute;left:80%;top:-8px;bottom:-8px;width:4px;margin-left:-2px;border-radius:4px;background:var(--ink)}
+.gauge em{position:absolute;left:80%;bottom:32px;transform:translateX(-50%);font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
+.board{background:#fff;border:2px solid var(--line);border-radius:20px;padding:8px;margin-top:20px}
+.board li{display:grid;grid-template-columns:36px minmax(0,150px) 1fr 52px;gap:12px;align-items:center;padding:13px 14px 11px;border-radius:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.board li>:first-child{font-weight:800;color:var(--violet);font-size:18px}.board li>:last-child{text-align:right;font-weight:800}
+.board div{height:12px;border-radius:99px;background:var(--violet-tint)}.board div b{display:block;height:100%;border-radius:99px;background:var(--violet)}
+.board .you{background:var(--yellow)}.board .you div{background:#ffffff8c}
+.login{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.login>div{padding:40px 36px;display:flex;flex-direction:column}
+.login .side{background:var(--violet);color:#fff;justify-content:space-between;gap:48px}.side h1{font-size:38px}.side .logo{margin:0}
+.login form{display:grid;gap:18px;margin:auto 0}
+label{font-weight:700;display:grid;gap:6px}input{border:2px solid var(--edge);border-radius:14px;background:#fff;padding:13px 16px 10px;width:100%}input:focus{border-color:var(--violet)}
+a{color:var(--violet);font-weight:700;text-underline-offset:3px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 28px}
+.sw li{border-radius:18px;padding:52px 16px 12px;border:2px solid transparent;font-weight:700}.sw span{display:block;font-weight:400;font-size:14px}
+.bar .fold{margin-top:auto;color:#d9d0f3}.fold+.who{margin-top:8px}
+@media(min-width:721px){.app.mini{grid-template-columns:88px minmax(0,1fr)}.mini .bar{padding-inline:14px;position:relative;z-index:1}
+.mini .logo{margin:0 0 24px;justify-content:center}.mini .logo b,.mini .who div{display:none}.mini .who{justify-content:center;padding-inline:0}
+.mini .bar button{justify-content:center;position:relative}.mini .fold svg{transform:scaleX(-1)}
+.mini .lb{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px 5px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none}
+.mini button:hover .lb,.mini button:focus-visible .lb{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.app.side-nav{transition:grid-template-columns .2s ease-out}}
+@media(max-width:720px){.bar .fold{display:none}.app.side-nav{display:block;min-height:0}.bar{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.bar .logo{margin:0}.who{order:1;margin:0;justify-self:end;padding:0;border:0}.who div{display:none}.bar button{order:2;flex:1;justify-content:center;padding:11px 10px 8px}}
+@media(min-width:960px){.quiz{--gap:clamp(16px,calc(3.75vw - 20px),40px);max-width:calc(880px + var(--gap))}
+.quiz .opts{grid-template-columns:repeat(2,minmax(0,440px));gap:var(--gap);margin:calc(var(--gap) + 12px) 0}.quiz .opt{padding-block:30px 28px}.quiz .note{margin-bottom:var(--gap)}}
+@media(max-width:560px){main{padding:22px 16px 24px}h1{font-size:26px}.resume{grid-template-columns:1fr}.login{grid-template-columns:1fr}.login>div{padding:28px 20px}.side h1{font-size:28px}.board li{grid-template-columns:28px 1fr 48px}.board div{display:none}}
+@media(prefers-reduced-motion:no-preference){.btn,.opt,.chip{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Mockup screens"></nav>
+<div class="app"><header class="bar"></header><div id="view"></div></div>
+<script>
+const $=s=>document.querySelector(s),screens={home:'Exercises',question:'Question',result:'Result',board:'Leaderboard',login:'Log in',colors:'Colors'};
+const done=['p','r','r','p','r','w','r','p','r','r'];let pick=null,outcome=null;
+const track=last=>`<div class="track" role="img" aria-label="Step 11 of 11">${done.map(c=>`<span class="${c}"></span>`).join('')}<span class="${last||'n'}"></span></div>`;
+const cards=[['Airport codes','Reading a booking','Find the passenger, route, and fare in a booking record.','Not started','',12],['Baggage','Cabin and checked bags','Apply size and weight limits at the counter.','Passed, 90 of 100','r',14],['Baggage','Items that cannot fly','Spot restricted items before they reach the aircraft.','Failed, 40 of 70','w',9],['Airport codes','Time zones and schedules','Work out local arrival times across time zones.','Not started','',10]];
+const board=[[1,'Skywriter',486],[2,'Maja Holm',441],[3,'Window Seat',398],[3,'Jonas Berg',398],[5,'You',342],[6,'Priya Nair',305],[7,'Gate 12',218]];
+const opts=['EKCH','CPH','KBH','COP'];
+const V={
+home:()=>`<main><section class="resume"><div><p>Pick up where you left off</p><h1>Airport codes of Europe</h1><p style="margin-top:6px">One question left</p></div><button class="btn y" data-go="question">Continue</button>${track()}</section>
+<div class="row" style="margin-top:30px"><h2 style="margin-right:auto">All exercises</h2>${['All','Airport codes','Baggage'].map((c,i)=>`<button class="chip" data-cat="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div>
+<div class="cards">${cards.map(([c,t,d,s,k,n])=>`<article class="card" data-c="${c}"><p class="small soft">${c}, ${n} steps</p><h3 style="font-size:19px;line-height:1.25">${t}</h3><p class="soft">${d}</p><div class="foot"><span class="tag ${k}">${s}</span><button class="btn ${k?'o':''}">${k?'Practice':'Start'}</button></div></article>`).join('')}</div></main>`,
+question:()=>{const o=outcome;return `<main><div class="narrow quiz"><div class="end small" style="margin-bottom:10px"><b>Airport codes of Europe</b><span class="soft">Step 11 of 11</span></div>${track(o)}
+<h1 style="margin-top:32px">Which of these is the IATA code for Copenhagen Airport?</h1><p class="soft" style="margin-top:8px">Right earns 10 points. Wrong costs 5.</p>
+<div class="opts" role="radiogroup" aria-label="Answers">${opts.map((t,i)=>`<button class="opt ${o&&pick===i?(o=='r'?'right':'wrong'):''}" role="radio" aria-checked="${pick===i}" data-pick="${i}" ${o?'disabled':''}><i></i>${t}</button>`).join('')}</div>
+<div aria-live="polite">${o=='r'?'<div class="note r"><h2>Right, 10 points earned</h2><p>CPH is the three-letter IATA code. EKCH is the four-letter ICAO code for the same airport.</p></div>':o=='w'?'<div class="note w"><h2>Not right, 5 points lost</h2><p>You will come back to this question in the correction round.</p></div>':''}</div>
+<div class="end"><button class="btn o">Look back</button>${o?'<button class="btn" data-go="result">See your score</button>':`<button class="btn" data-submit ${pick===null?'disabled':''}>Submit answer</button>`}</div></div></main>`},
+result:()=>{const ok=outcome!='w',s=ok?65:50,n=ok?1:2;return `<main><div class="narrow"><span class="tag ${ok?'r':'w'}" style="font-size:16px">${ok?'Pass':'Fail'}</span><h1 style="margin:14px 0 22px">${ok?'You passed Airport codes of Europe':'You did not reach the pass mark this time'}</h1>
+<p><span class="score">${s}</span> <b>of 80 points</b></p><div class="gauge"><b style="width:${s/.8}%"></b><u></u><em>Pass mark 64</em></div><p class="soft">${8-n} of 8 questions right on the first try. This score now counts on the leaderboard.</p>
+<div class="card" style="margin-top:26px"><h2>${n==1?'One question':'Two questions'} left to correct</h2><p class="soft">Try again until ${n==1?'it is':'they are'} right. Corrections cost nothing and do not change your score.</p><div class="row" style="margin-top:10px"><button class="btn y">Start correction round</button><button class="btn o" data-go="board">See leaderboard</button></div></div></div></main>`},
+board:()=>`<main><div class="narrow"><div class="end"><div><h1>Leaderboard</h1><p class="soft" style="margin-top:6px">Total score from first attempts at Nordwing Travel</p></div><button class="btn o">Change alias</button></div><ol class="board">${board.map(([r,n,p])=>`<li class="${n=='You'?'you':''}"><span>${r}</span><span>${n}</span><div><b style="width:${p/4.86}%"></b></div><span>${p}</span></li>`).join('')}</ol><p class="soft" style="margin-top:16px">56 points behind third place.</p></div></main>`,
+login:()=>`<div class="login"><div class="side"><span class="logo"><i>IATA</i>Learn</span><h1>Learn it once. Know it at the counter.</h1></div><div><form><h2 style="font-size:26px">Log in</h2><label>Email<input type="email" autocomplete="email"></label><label>Password<input type="password" autocomplete="current-password"></label><button class="btn" data-go="home">Log in</button><a href="#" data-go="login">Forgot your password?</a></form></div></div>`,
+colors:()=>`<main><h1>Colors and shapes</h1><ul class="sw">${[['#381d7d','Primary','Navigation, main buttons','#fff'],['#ffc72c','Highlight','Continue, you, current step','#281359'],['#0b7350','Right','Right answers, Pass','#fff'],['#b92743','Wrong','Wrong answers, Fail','#fff'],['#e9e4f7','Violet tint','Selected, quiet labels','#381d7d'],['#f5f3fb','Background','Behind white cards','#1d1238']].map(([h,n,u,c])=>`<li style="background:${h};color:${c};${h=='#f5f3fb'?'border-color:var(--line)':''}">${n}<span>${h}</span><span>${u}</span></li>`).join('')}</ul><h2>Buttons</h2><div class="row" style="margin:12px 0 28px"><button class="btn">Submit answer</button><button class="btn y">Continue</button><button class="btn o">Practice</button><button class="btn" disabled>Disabled</button></div><h2>Statuses</h2><div class="row" style="margin-top:12px"><span class="tag">Not started</span><span class="tag n">In progress</span><span class="tag r">Passed</span><span class="tag w">Failed</span></div></main>`};
+let cur,mini=location.hash.endsWith(',mini');
+function go(s){cur=s;$('.switch').innerHTML=Object.entries(screens).map(([k,v])=>`<button data-go="${k}" aria-pressed="${k==s}">${v}</button>`).join('');
+$('.app').classList.toggle('side-nav',s!='login');$('.app').classList.toggle('mini',mini&&s!='login');$('.bar').style.display=s=='login'?'none':'';$('.bar').innerHTML=`<span class="logo"><i>IATA</i><b>Learn</b></span>${['home','board'].map(k=>`<button data-go="${k}" ${k==s||k=='home'&&(s=='question'||s=='result')?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k=='home'?'<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8.5 9h7M8.5 14h4"/>':'<path d="M5 20v-7M12 20V5M19 20v-10"/>'}</svg><span class="lb">${screens[k]}</span></button>`).join('')}<button class="fold" data-mini aria-expanded="${!mini}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span class="lb">${mini?'Expand':'Collapse'} sidebar</span></button><div class="who" title="Anna Lund, Nordwing Travel"><span class="me" aria-hidden="true">AL</span><div><b>Anna Lund</b><small>Nordwing Travel</small></div></div>`;$('#view').innerHTML=V[s]()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;if(b.form||b.tagName=='A')e.preventDefault();
+if('mini'in d){mini=!mini;$('.app').classList.toggle('mini',mini);b.setAttribute('aria-expanded',!mini);b.querySelector('.lb').textContent=(mini?'Expand':'Collapse')+' sidebar'}
+else if(d.go){if(d.go=='question'){pick=outcome=null}go(d.go);$(`.switch [data-go=${d.go}]`).focus({preventScroll:true})}
+else if(d.pick){pick=+d.pick;go(cur);$(`[data-pick="${pick}"]`).focus()}
+else if('submit'in d){outcome=pick==1?'r':'w';go(cur);$('[data-go=result].btn').focus()}
+else if(d.cat){document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('[data-c]').forEach(x=>x.hidden=d.cat!='All'&&x.dataset.c!=d.cat)}});
+const h=location.hash.slice(1).split(',')[0].split('-');if(h[1]){pick=+h[1];outcome=pick==1?'r':'w'}go(V[h[0]]?h[0]:'home');
+</script>
+</body>
+</html>

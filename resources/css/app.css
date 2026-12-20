@@ -8,7 +8,38 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+        'Overpass', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --color-primary: #381d7d;
+    --color-primary-deep: #281359;
+    --color-primary-soft: #d9d0f3;
+    --color-primary-tint: #e9e4f7;
+    --color-highlight: #ffc72c;
+    --color-highlight-light: #ffd75f;
+    --color-right: #0b7350;
+    --color-right-tint: #dcf5ea;
+    --color-wrong: #b92743;
+    --color-wrong-tint: #fde7eb;
+    --color-ink: #1d1238;
+    --color-muted: #5f5675;
+    --color-line: #d6cfe8;
+    --color-edge: #83769f;
+    --color-ground: #f5f3fb;
+
+    --breakpoint-desktop: 60rem;
+    --spacing-answers: clamp(1rem, calc(3.75vw - 1.25rem), 2.5rem);
+}
+
+@layer base {
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-highlight);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--color-primary-deep);
+    }
 }
